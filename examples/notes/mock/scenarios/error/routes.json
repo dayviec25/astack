@@ -1,0 +1,4 @@
+[
+  { "method": "GET", "path": "/health", "body": { "ok": true } },
+  { "method": "*", "path": "*", "status": 503, "delayMs": 300, "body": { "error": "service unavailable" } }
+]

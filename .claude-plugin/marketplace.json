@@ -1,0 +1,18 @@
+{
+  "name": "astack",
+  "description": "astack: pstack's engine plus a mobile team, an end-to-end mock backend and a performance-first stack.",
+  "owner": { "name": "David Chung", "url": "https://github.com/dayviec25" },
+  "plugins": [
+    {
+      "name": "astack",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "pstack's engine plus a mobile team, an end-to-end mock backend and a performance-first stack.",
+      "author": { "name": "David Chung" },
+      "homepage": "https://github.com/dayviec25/astack",
+      "repository": "https://github.com/dayviec25/astack",
+      "license": "MIT",
+      "category": "development"
+    }
+  ]
+}

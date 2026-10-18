@@ -1,0 +1,8 @@
+[bindings.swift]
+module_name = "NotesCore"
+ffi_module_name = "NotesCoreFFI"
+ffi_module_filename = "NotesCoreFFI"
+
+[bindings.kotlin]
+package_name = "notes.core"
+cdylib_name = "notes_core"

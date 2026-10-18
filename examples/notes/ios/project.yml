@@ -1,0 +1,61 @@
+name: Notes
+options:
+  bundleIdPrefix: dev.astack
+  deploymentTarget:
+    iOS: "17.0"
+configs:
+  Debug: debug
+  Mock: debug
+  Release: release
+configFiles:
+  Mock: Mock.xcconfig
+packages:
+  NotesCore:
+    path: ../core/out/ios
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    INFOPLIST_PREPROCESS: YES
+  configs:
+    Debug:
+      API_BASE_URL: https:/$()/api.example.com
+    Release:
+      API_BASE_URL: https:/$()/api.example.com
+    Mock:
+      INFOPLIST_PREPROCESSOR_DEFINITIONS: MOCK=1
+targets:
+  Notes:
+    type: application
+    platform: iOS
+    sources: [Notes]
+    dependencies:
+      - package: NotesCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.astack.notes
+        INFOPLIST_FILE: Notes/Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CODE_SIGNING_ALLOWED: NO
+      configs:
+        Mock:
+          PRODUCT_BUNDLE_IDENTIFIER: dev.astack.notes.mock
+schemes:
+  Notes:
+    build:
+      targets:
+        Notes: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+  Notes-Mock:
+    build:
+      targets:
+        Notes: all
+    run:
+      config: Mock
+    archive:
+      config: Mock

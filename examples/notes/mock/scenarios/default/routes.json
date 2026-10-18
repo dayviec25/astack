@@ -1,0 +1,5 @@
+[
+  { "method": "GET", "path": "/notes", "sql": "SELECT id, text, created_at AS createdAt FROM notes ORDER BY id DESC" },
+  { "method": "POST", "path": "/notes", "one": true, "status": 201, "sql": "INSERT INTO notes (text, created_at) VALUES (:text, mock_now()) RETURNING id, text, created_at AS createdAt" },
+  { "method": "GET", "path": "/health", "body": { "ok": true } }
+]

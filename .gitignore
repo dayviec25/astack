@@ -1,0 +1,8 @@
+.astack/
+target/
+node_modules/
+.DS_Store
+build/
+.gradle/
+DerivedData/
+*.xcframework

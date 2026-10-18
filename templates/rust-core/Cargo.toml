@@ -1,0 +1,42 @@
+[package]
+name = "app-core"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "cdylib", "lib"]
+name = "app_core"
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "uniffi-bindgen.rs"
+required-features = ["bindgen"]
+
+[features]
+bindgen = ["uniffi/cli"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+uniffi = "0.32"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+serde-wasm-bindgen = "0.6"
+wasm-bindgen = "0.2"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = 3
+strip = true
+debug = false
+
+[profile.release-size]
+inherits = "release"
+opt-level = "z"
+
+[profile.profiling]
+inherits = "release"
+strip = false
+debug = "line-tables-only"

@@ -1,0 +1,7 @@
+[
+  { "method": "GET", "path": "/items", "sql": "SELECT id, name, created_at AS createdAt FROM items WHERE :q IS NULL OR name LIKE '%' || :q || '%' ORDER BY id" },
+  { "method": "GET", "path": "/items/:id", "one": true, "sql": "SELECT id, name, created_at AS createdAt FROM items WHERE id = :id" },
+  { "method": "POST", "path": "/items", "one": true, "status": 201, "sql": "INSERT INTO items (name, created_at) VALUES (:name, mock_now()) RETURNING id, name, created_at AS createdAt" },
+  { "method": "DELETE", "path": "/items/:id", "status": 204, "sql": "DELETE FROM items WHERE id = :id" },
+  { "method": "GET", "path": "/health", "body": { "ok": true } }
+]

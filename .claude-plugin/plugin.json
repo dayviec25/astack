@@ -1,0 +1,26 @@
+{
+  "name": "astack",
+  "displayName": "astack",
+  "version": "0.1.0",
+  "description": "pstack's engine plus a mobile team, an end-to-end mock backend and a performance-first stack. Playbooks, principles, iOS and Android engineers, a device verifier that never authors.",
+  "author": {
+    "name": "David Chung"
+  },
+  "license": "MIT",
+  "keywords": [
+    "astack",
+    "pstack",
+    "workflow",
+    "principles",
+    "subagents",
+    "mobile",
+    "ios",
+    "android",
+    "rust",
+    "mock-backend",
+    "performance",
+    "unslop"
+  ],
+  "homepage": "https://github.com/dayviec25/astack",
+  "repository": "https://github.com/dayviec25/astack"
+}

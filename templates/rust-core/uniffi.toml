@@ -1,0 +1,8 @@
+[bindings.swift]
+module_name = "AppCore"
+ffi_module_name = "AppCoreFFI"
+ffi_module_filename = "AppCoreFFI"
+
+[bindings.kotlin]
+package_name = "app.core"
+cdylib_name = "app_core"

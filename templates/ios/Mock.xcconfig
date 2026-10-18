@@ -1,0 +1,6 @@
+// Assign to a "Mock" build configuration duplicated from Debug. Info.plist maps APIBaseURL to $(API_BASE_URL).
+#include? "Debug.xcconfig"
+
+// "$()" stops xcconfig from reading "//" as a comment.
+API_BASE_URL = http:/$()/127.0.0.1:8787
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) DEBUG MOCK

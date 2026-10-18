@@ -1,0 +1,48 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "astack",
+  "version": "0.1.0",
+  "description": "pstack's engine plus a mobile team, an end-to-end mock backend and a performance-first stack. Playbooks, principles, iOS and Android engineers, a device verifier that never authors.",
+  "author": {
+    "name": "David Chung"
+  },
+  "homepage": "https://github.com/dayviec25/astack",
+  "repository": "https://github.com/dayviec25/astack",
+  "license": "MIT",
+  "keywords": [
+    "astack",
+    "pstack",
+    "workflow",
+    "principles",
+    "subagents",
+    "mobile",
+    "ios",
+    "android",
+    "rust",
+    "mock-backend",
+    "performance",
+    "unslop"
+  ],
+  "extensions": {
+    "com.openai": {
+      "hooks": [],
+      "interface": {
+        "displayName": "astack",
+        "shortDescription": "Playbooks, principles and a mobile team that proves changes on a device.",
+        "longDescription": "A fork of poteto's pstack. One mode routes each task to a playbook, delegates to iOS, Android and Rust engineers, and proves the result on a simulator or emulator against an end-to-end Rust mock backend. Agents never write tests or narrating comments.",
+        "developerName": "David Chung",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://github.com/dayviec25/astack",
+        "defaultPrompt": [
+          "Use $astack:astack-mode to fix this bug and prove it on a device.",
+          "Use $astack:how to explain how this module works.",
+          "Use $astack:create-verification-skill to set up on-device verification for this app."
+        ]
+      }
+    }
+  }
+}
