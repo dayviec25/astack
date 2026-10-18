@@ -54,6 +54,15 @@ the mock first, then fix and prove it on both platforms.
 
 [examples/notes](examples/notes/README.md) runs this loop end to end: a Rust core shared by a SwiftUI app and a Compose app, both reading from astack-mock.
 
+## Watch the crew
+
+`astack-crew` is an optional Claude Code mod in the same marketplace. It opens a pane where the lead agent and every subagent show up as their own Claude crab, with a line of small text saying what each one is doing. Finished agents fade out.
+
+```
+/plugin install astack-crew@astack
+/crew
+```
+
 ## Agents
 
 | Agent | Model | Role |

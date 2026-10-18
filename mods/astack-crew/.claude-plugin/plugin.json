@@ -1,0 +1,12 @@
+{
+  "name": "astack-crew",
+  "version": "0.1.0",
+  "description": "A live pane of Claude crabs: the lead agent and every subagent, each with its own crab and what it is doing now",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "David Chung"
+  },
+  "homepage": "https://github.com/dayviec25/astack",
+  "repository": "https://github.com/dayviec25/astack",
+  "license": "MIT"
+}

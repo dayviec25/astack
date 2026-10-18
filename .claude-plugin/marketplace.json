@@ -1,17 +1,29 @@
 {
   "name": "astack",
   "description": "astack: pstack's engine plus a mobile team, an end-to-end mock backend and a performance-first stack.",
-  "owner": { "name": "David Chung", "url": "https://github.com/dayviec25" },
+  "owner": {
+    "name": "David Chung",
+    "url": "https://github.com/dayviec25"
+  },
   "plugins": [
     {
       "name": "astack",
       "source": "./",
       "version": "0.1.0",
       "description": "pstack's engine plus a mobile team, an end-to-end mock backend and a performance-first stack.",
-      "author": { "name": "David Chung" },
+      "author": {
+        "name": "David Chung"
+      },
       "homepage": "https://github.com/dayviec25/astack",
       "repository": "https://github.com/dayviec25/astack",
       "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "astack-crew",
+      "source": "./mods/astack-crew",
+      "version": "0.1.0",
+      "description": "A live pane of Claude crabs: the lead agent and every subagent, each with its own crab and what it is doing now.",
       "category": "development"
     }
   ]
