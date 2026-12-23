@@ -22,7 +22,7 @@ const EXIT = { READY: 0, CONFLICTS: 2, THREADS: 3, CI: 4, GATE: 5, PENDING: 6, E
 const MAX_ERRORS = 5;
 const VIEW_FIELDS =
   "number,url,state,isDraft,mergeable,mergeStateStatus,reviewDecision,headRefOid,headRefName,baseRefName,statusCheckRollup";
-const THREADS_QUERY = `query($owner:String!,$name:String!,$pr:Int!){repository(owner:$owner,name:$name){pullRequest(number:$pr){reviewThreads(first:100){nodes{id isResolved comments(first:1){nodes{path line author{login}}}}}}}}`;
+const THREADS_QUERY = `query($owner:String!,$name:String!,$pr:Int!,$after:String){repository(owner:$owner,name:$name){pullRequest(number:$pr){reviewThreads(first:100,after:$after){pageInfo{hasNextPage endCursor} nodes{id isResolved comments(first:1){nodes{path line author{login}}}}}}}}`;
 
 const exec = promisify(execFile);
 
@@ -80,11 +80,11 @@ async function resolveTarget() {
 async function discoverStack(repo, pr) {
   const open = await gh([
     "pr", "list", "--repo", repo, "--state", "open", "--limit", "300",
-    "--json", "number,headRefName,baseRefName",
+    "--json", "number,headRefName,baseRefName,isCrossRepository",
   ]);
   const start = open.find((p) => p.number === pr);
   if (!start) return [pr];
-  const byHead = new Map(open.map((p) => [p.headRefName, p]));
+  const byHead = new Map(open.filter((p) => !p.isCrossRepository).map((p) => [p.headRefName, p]));
   const seen = new Set([start.number]);
   const chain = [start];
   for (let parent = byHead.get(start.baseRefName); parent && !seen.has(parent.number); parent = byHead.get(parent.baseRefName)) {
@@ -92,6 +92,7 @@ async function discoverStack(repo, pr) {
     chain.unshift(parent);
   }
   const visit = (parent) => {
+    if (parent.isCrossRepository) return;
     const children = open
       .filter((p) => p.baseRefName === parent.headRefName && !seen.has(p.number))
       .sort((a, b) => a.number - b.number);
@@ -117,13 +118,18 @@ function checkState(check) {
 
 async function unresolvedThreads(repo, pr) {
   const [owner, name] = repo.split("/");
-  const result = await gh([
-    "api", "graphql", "-f", `query=${THREADS_QUERY}`,
-    "-f", `owner=${owner}`, "-f", `name=${name}`, "-F", `pr=${pr}`,
-  ]);
-  const nodes = result?.data?.repository?.pullRequest?.reviewThreads?.nodes;
-  if (!Array.isArray(nodes)) throw new Error(`review threads for #${pr} came back malformed`);
-  return nodes
+  const threads = [];
+  for (let after = null; ; ) {
+    const args = ["api", "graphql", "-f", `query=${THREADS_QUERY}`, "-f", `owner=${owner}`, "-f", `name=${name}`, "-F", `pr=${pr}`];
+    if (after) args.push("-f", `after=${after}`);
+    const page = (await gh(args))?.data?.repository?.pullRequest?.reviewThreads;
+    if (!Array.isArray(page?.nodes)) throw new Error(`review threads for #${pr} came back malformed`);
+    threads.push(...page.nodes);
+    if (!page.pageInfo?.hasNextPage) break;
+    if (!page.pageInfo.endCursor || page.pageInfo.endCursor === after) throw new Error(`review threads for #${pr} did not advance past ${threads.length}`);
+    after = page.pageInfo.endCursor;
+  }
+  return threads
     .filter((t) => !t.isResolved)
     .map((t) => {
       const first = t.comments?.nodes?.[0] ?? {};
@@ -233,7 +239,9 @@ const { repo, pr } = await resolveTarget().catch((error) => fail(error.message))
 const mode = opts.stack ? "stack" : "single";
 const prs = opts.stack ? await discoverStack(repo, pr).catch((error) => fail(error.message)) : [pr];
 const started = performance.now();
-const deadlinePassed = () => timeout > 0 && (performance.now() - started) / 1000 >= timeout;
+const elapsed = () => (performance.now() - started) / 1000;
+const deadlinePassed = () => timeout > 0 && elapsed() >= timeout;
+const untilDeadline = (seconds) => (timeout > 0 ? Math.min(seconds, Math.max(0, timeout - elapsed())) : seconds);
 let failures = 0;
 let lastPending = "";
 
@@ -246,8 +254,8 @@ while (true) {
   } catch (error) {
     failures += 1;
     if (opts.once || failures >= MAX_ERRORS || deadlinePassed()) fail(`${error.message} (${failures} consecutive)`);
-    const backoff = Math.min(Math.max(interval, 60) * 2 ** (failures - 1), 300);
-    console.error(`retry=${failures}/${MAX_ERRORS} in=${backoff}s error=${error.message}`);
+    const backoff = untilDeadline(Math.min(Math.max(interval, 60) * 2 ** (failures - 1), 300));
+    console.error(`retry=${failures}/${MAX_ERRORS} in=${Math.ceil(backoff)}s error=${error.message}`);
     await sleep(backoff * 1000);
     continue;
   }
@@ -257,5 +265,5 @@ while (true) {
   if (terminal || signature !== lastPending) console.log(render(decision, rows, mode, terminal));
   if (terminal) process.exit(EXIT[decision.verdict]);
   lastPending = signature;
-  await sleep(interval * 1000);
+  await sleep(untilDeadline(interval) * 1000);
 }
