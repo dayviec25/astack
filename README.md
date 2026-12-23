@@ -72,7 +72,7 @@ the mock first, then fix and prove it on both platforms.
 | `android-engineer` | inherit | Kotlin and Compose. Adds `testTag` with `testTagsAsResourceId`, wires the mock build type, proves on an emulator. |
 | `rust-engineer` | inherit | Rust core, UniFFI, WASM. Owns the FFI boundary and the shared data shape. |
 | `device-verifier` | sonnet | Independent verifier. Cannot edit. Returns pass, fail or unreachable per platform with evidence paths. |
-| `scout` | haiku | Read-only gatherer for how, why, recall and blast-radius fan-outs. |
+| `scout` | haiku | Read-only gatherer for how, recall, reflect and blast-radius. |
 | `comment-sicko` | inherit | Deletes comments that restate code. Spawned by `/astack:no-comments`. |
 
 Deterministic fan-outs run as Workflow tool scripts in `workflows/`: `swarm.js`, `arena.js`, `verify-devices.js` and `eval.js`.
@@ -105,7 +105,7 @@ Each description mirrors its `skills/*/SKILL.md` frontmatter, and `scripts/check
 | Skill | Loads | Description |
 |---|---|---|
 | [`/astack:how`](skills/how/SKILL.md) | typed | Use for 'how does X work', a walkthrough before changing code, or placement questions ('where should this live', 'which module owns this', 'is this the right layer'). Explains runtime flow and architecture. Use why for motivation. |
-| [`/astack:why`](skills/why/SKILL.md) | typed | Use for 'why does X work this way', 'why did we pick Y', design rationale, regressions, postmortems, or where a threshold came from. Searches git and gh history plus any connected tracker, docs, chat or error MCP, and returns a cited, confidence-tiered answer. Use how for runtime behavior. |
+| [`/astack:why`](skills/why/SKILL.md) | typed | Use for 'why does X work this way', 'why did we pick Y', design rationale, regressions, postmortems, or where a threshold came from. Answers from the commits and PR discussions behind the code, cites the authors, marks inferences, and says what the record leaves open. Use how for runtime behavior. |
 | [`/astack:teach`](skills/teach/SKILL.md) | typed | Use for 'teach me this', 'help me really understand X', 'explain this change or subsystem to me'. Runs how and why, then explains what it is, how it works and why it is built that way, at the person's pace, with diagrams that build up. |
 | [`/astack:blast-radius`](skills/blast-radius/SKILL.md) | typed | Use for 'blast radius of X', 'what could this break', or a small diff you don't trust. Finds breakage beyond the diff, including FFI, WASM, schema, mock contract, deep link and lifecycle boundaries, and proves the one fact it is safe because of by running real code. |
 | [`/astack:interrogate`](skills/interrogate/SKILL.md) | typed | Use for 'interrogate', 'adversarial review', 'multi-model review', 'challenge this', 'stress test this code', 'find blind spots', 'tear this apart'. Adversaries try to break a change or design, and only findings proven by a run survive. |

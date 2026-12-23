@@ -6,15 +6,16 @@ disable-model-invocation: true
 
 # How
 
-Explain how a subsystem works at the level a senior engineer needs to start working in it. Enough for a mental model, not annotated source.
+Explore the codebase to answer "how does X work?" questions.
 
-Follow `skills/astack-mode/references/fan-out.md` for roles, spawning and presenting.
+If the scope is ambiguous, state your interpretation and explore. The user can redirect.
 
-1. Size it. If the scope is ambiguous, state your reading and go. The user can redirect.
-   - Simple (one module, one function, a narrow question): one judgment-role agent explores and explains in one pass with `references/explainer-prompt.md`, findings section left out.
-   - Complex (several files, a cross-platform flow, a full overview): 2 to 4 gatherers, each on one angle with `references/explorer-prompt.md`. Good angles split by seam: UI layer, shared core or FFI, network and mock contract, persistence.
-   - When in doubt, take the simple path.
-2. Complex only: when every explorer returns, one judgment-role agent writes the explanation from `references/explainer-prompt.md` with all findings pasted in.
-3. Present it.
+## 1. Explain
 
-**Reply:** the explanation, in the sections the explainer prompt defines, dropping any that do not apply.
+Spawn one Agent with `subagent_type: "astack:scout"` and `model: "opus"` that explores and explains in one pass. Give it the user's question and this brief:
+
+> You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
+
+## 2. Present
+
+Present the subagent's output. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.

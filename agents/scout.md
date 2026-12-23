@@ -1,6 +1,6 @@
 ---
 name: scout
-description: Read-only gatherer for how, why, recall and blast-radius fan-outs. Searches code, git history and transcripts and returns cited findings. Never edits.
+description: Read-only gatherer for how, recall, reflect and blast-radius. Searches code, git history and transcripts and returns cited findings. Never edits.
 model: haiku
 tools: Read, Grep, Glob, Bash
 ---
