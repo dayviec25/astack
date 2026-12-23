@@ -18,6 +18,7 @@ Leave out:
 ## Understand
 
 - `/astack:astack-mode read <issue>. restate the underlying problem in plain english before anything else.`
+- `/astack:in-your-own-words` when a run drifts. The agent says back the goal and the problem before it goes on.
 - `/astack:astack-mode investigate why <symptom> on android only. what do we know, what data did you use, your best hypotheses. don't change code yet.`
 - `/astack:how does a note get from the mock to the list on both platforms?`
 - `/astack:recall my work on <topic> this week.`
@@ -38,7 +39,7 @@ Leave out:
 - `/astack:astack-mode dogfood the app on both platforms. five to ten well-evidenced findings.`
 - `/astack:create-verification-skill` once per app, then: `use /verify-<app> to prove <feature> and show me the recording.`
 - `/astack:blast-radius of this FFI change. what else reads this type?`
-- `/astack:interrogate the branch. no nitpicks unless it is a real bug or regression.`
+- `/astack:interrogate the branch. only findings you can reproduce.`
 
 ## Design
 
@@ -52,6 +53,7 @@ Leave out:
 - `/astack:astack-mode babysit pr <n>. get it green. don't merge.`
 - `/astack:astack-mode im going to bed. <goal> in a fresh worktree off <base>. done means <checks on both devices>. keep a decision log. don't ask before committing. if stuck for hours, stop and write up why.`
 - `/astack:show-me-your-work catch me up on what you did last night.`
+- `/astack:ketchup` after a long run. It says what changed since your last message and which calls are yours.
 - `/astack:reflect capture what this session taught so the next run doesn't repeat it.`
 
 ## Steer in one line

@@ -64,4 +64,4 @@ One or two sentences.
 
 ## Check before returning
 
-Every Direct or Supported claim cites something. Phrasing matches tiers. Contradictions are shown. "What we don't know" names real gaps. An embedded hypothesis from the user was tested, not confirmed. No code is cited as evidence of its own intent. The tone is no more confident than the evidence.
+Run the calibration check at the end of `epistemics.md`.

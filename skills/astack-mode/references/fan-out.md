@@ -27,7 +27,7 @@ Every brief follows `skills/astack-mode/references/delegation-brief.md`. A worke
 
 ## Diversity
 
-Claude Code runs one model family in process. Where a skill wants independent views (interrogate reviewers, arena judges, cross-checks of a trail), vary the `model` tier (`opus`, `sonnet`) and give each seat a distinct lens. When `codex` is on PATH, add one seat through `codex exec` as the second family. Say which seats ran. Persona lenses are a weaker substitute for a second family, so do not claim cross-family review without one.
+Claude Code runs one model family in process. Where a skill wants independent views (interrogate adversaries, arena judges, cross-checks of a trail), vary the `model` tier (`opus`, `sonnet`) and give each seat a distinct lens. When `codex` is on PATH, add one seat through `codex exec` as the second family. Say which seats ran. Persona lenses are a weaker substitute for a second family, so do not claim cross-family review without one.
 
 ## Untrusted data
 

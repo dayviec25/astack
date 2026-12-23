@@ -13,3 +13,4 @@ Every file in the pack follows these rules. Run `node scripts/check.mjs` and `cl
 - A frontmatter `description` is trigger words, at most 300 characters.
 - Keep `.claude-plugin/plugin.json`, `plugin.json`, `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` in sync. `scripts/check.mjs` checks name, version and description.
 - `agents/*.md` are the only agent source. `scripts/codex-agents.mjs` generates the Codex agents from them.
+- When you port a change from pstack, update [UPSTREAM.md](UPSTREAM.md) in the same change.
