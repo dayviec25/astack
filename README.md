@@ -98,6 +98,7 @@ Each description mirrors its `skills/*/SKILL.md` frontmatter, and `scripts/check
 | [`/astack:no-tests`](skills/no-tests/SKILL.md) | auto | Agents never write tests. Use when implementing, fixing, refactoring, or following any plan or skill that says add tests, specs, test fixtures, XCTest, JUnit, Maestro, Playwright, e2e, coverage, or "write a failing test first". |
 | [`/astack:technical-writing`](skills/technical-writing/SKILL.md) | typed | Docs standard layered on unslop. Diátaxis structure, Google developer style, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, READMEs, PR descriptions, or commit messages. |
 | [`/astack:correct`](skills/correct/SKILL.md) | typed | Turn a mistake agents keep repeating in this repo into something that cannot happen. Architecture first, then types, then a lint whose error names the fix, docs last. Prove each check fails on a real past mistake. Use for /correct or after the user corrects you. |
+| [`/astack:no-prose`](skills/no-prose/SKILL.md) | typed | Audit agent-facing prose, replace enforceable rules with types, lints, hooks and checks, and prune the rest by blinded ablation. Use for /no-prose, 'audit our agent instructions', or 'which of these skills earn their place'. |
 
 ### Thinking
 
@@ -107,7 +108,7 @@ Each description mirrors its `skills/*/SKILL.md` frontmatter, and `scripts/check
 | [`/astack:why`](skills/why/SKILL.md) | typed | Use for 'why does X work this way', 'why did we pick Y', design rationale, regressions, postmortems, or where a threshold came from. Searches git and gh history plus any connected tracker, docs, chat or error MCP, and returns a cited, confidence-tiered answer. Use how for runtime behavior. |
 | [`/astack:teach`](skills/teach/SKILL.md) | typed | Use for 'teach me this', 'help me really understand X', 'explain this change or subsystem to me'. Runs how and why, then explains what it is, how it works and why it is built that way, at the person's pace, with diagrams that build up. |
 | [`/astack:blast-radius`](skills/blast-radius/SKILL.md) | typed | Use for 'blast radius of X', 'what could this break', or a small diff you don't trust. Finds breakage beyond the diff, including FFI, WASM, schema, mock contract, deep link and lifecycle boundaries, and proves the one fact it is safe because of by running real code. |
-| [`/astack:interrogate`](skills/interrogate/SKILL.md) | typed | Use for 'interrogate', 'adversarial review', 'multi-model review', 'challenge this', 'stress test this code', 'find blind spots', 'tear this apart'. Independent reviewers attack a change, then you sort their findings into a verdict. |
+| [`/astack:interrogate`](skills/interrogate/SKILL.md) | typed | Use for 'interrogate', 'adversarial review', 'multi-model review', 'challenge this', 'stress test this code', 'find blind spots', 'tear this apart'. Adversaries try to break a change or design, and only findings proven by a run survive. |
 | [`/astack:architect`](skills/architect/SKILL.md) | typed | Use for /architect, 'architect this', 'design this', or non-trivial work where jumping to code would lock in the wrong shape. Sketches types, signatures and module boundaries first, picks between competing designs, then implements against the sketch. |
 | [`/astack:arena`](skills/arena/SKILL.md) | typed | Use for /arena, 'arena this', 'throw it in the arena', a bakeoff, or when one attempt at a non-trivial artifact would lock in the wrong shape. N candidates attempt the same task, a judge panel picks a base, the best parts of the others are grafted in. |
 | [`/astack:swarm`](skills/swarm/SKILL.md) | typed | Use for /swarm, 'swarm this', parallel coverage, races, gauntlets, verification lanes, or exploring several options at once. Fans out N lanes from one brief schema and reduces them to one verdict. |
@@ -115,8 +116,10 @@ Each description mirrors its `skills/*/SKILL.md` frontmatter, and `scripts/check
 | [`/astack:recall`](skills/recall/SKILL.md) | typed | Use for 'recall my work on X', 'catch me up', 'what have I been working on', 'where did I leave off', before starting or resuming work. Rebuilds working context from your Claude and Codex transcripts, live git and gh state, and the shared record, then returns a short brief. |
 | [`/astack:reflect`](skills/reflect/SKILL.md) | typed | Use when the user says 'reflect' or /reflect after a session. Three reviewers read the transcript through different lenses, a synthesizer filters their learnings, and each accepted one becomes a concrete edit to a skill the session used, applied only after approval. |
 | [`/astack:show-me-your-work`](skills/show-me-your-work/SKILL.md) | typed | Use for /show-me-your-work, autonomous or multi-phase runs, or work a human reviews after stepping away. Keeps one TSV decision trail (what, why, evidence, result), audits it against the transcript, and gets an independent review before handing back. |
+| [`/astack:ketchup`](skills/ketchup/SKILL.md) | typed | Catch the user up on what changed in this chat since their last message, in plain words. Lists every call waiting on them with what they need to decide it from the reply alone. Use for /ketchup, 'catch me up on this chat', or 'what needs me'. |
 | [`/astack:automate-me`](skills/automate-me/SKILL.md) | typed | Use for 'automate me', 'create or update my -mode skill', 'capture my working style as a skill', or wanting agents to work the way the user does. Mines recent transcripts, asks a few questions, and drafts or revises a personal <handle>-mode skill. |
 | [`/astack:bro`](skills/bro/SKILL.md) | typed | Use for 'bro', 'say that simpler', 'no jargon', 'what does that mean'. Restates the last message in plain human language. |
+| [`/astack:in-your-own-words`](skills/in-your-own-words/SKILL.md) | typed | Restate in your own words what you think the user's goals are and what problem they're trying to solve. Use for /in-your-own-words, or before work when the goal could be read two ways. |
 
 ### Mobile, stack and performance
 
@@ -135,4 +138,4 @@ Each description mirrors its `skills/*/SKILL.md` frontmatter, and `scripts/check
 
 ## Credit and license
 
-astack is a fork of [pstack](https://github.com/cursor/plugins/tree/main/pstack) by [Lauren Tan (poteto)](https://x.com/poteto). The router, playbooks, principles and most thinking skills started as hers. MIT, see [LICENSE](LICENSE).
+astack is a fork of [pstack](https://github.com/cursor/plugins/tree/main/pstack) by [Lauren Tan (poteto)](https://x.com/poteto). The router, playbooks, principles and most thinking skills started as hers. MIT, see [LICENSE](LICENSE). [UPSTREAM.md](UPSTREAM.md) records the last pstack commit astack was compared with.

@@ -12,6 +12,7 @@ For a quick ballpark the user asked for, one run is enough. Still check question
 ## Before you run anything
 
 - Write the claim you expect to ship, with its unit and dataset: "cold start is 18% faster at the median on Pixel_4a, scenario `large-feed`". The questions test that sentence.
+- Write the decision this number feeds and the result that would change it. Name the noise floor, the run-to-run spread you expect. Stop when the spread is larger than the effect, and report no measurable difference.
 - Read the measurement script. Note what it times, counts and ignores.
 - Check machine load with `uptime` and the core count with `sysctl -n hw.ncpu` or `nproc`. If something heavy is running and you cannot stop it, interleave the sides and say so.
 - Build release only: Xcode Release configuration, Android `release` or `benchmark` build type with R8, `cargo build --release`, a production web bundle. A debug number is never reported.

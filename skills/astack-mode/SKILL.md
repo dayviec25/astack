@@ -16,6 +16,7 @@ Each trigger below is mandatory.
 
 | Trigger | Do this |
 |---|---|
+| First message | Restate the user's goal and the smallest change that meets it, then proceed. Open each brief's GOAL, each PR's Why and the final report with that goal. `skills/in-your-own-words/SKILL.md` is the same move on request. |
 | Any task | Name the platform scope first: iOS, Android, Rust core, web, backend, mock. A change to shared code is a change to every consumer. |
 | Any code | Name the data shape before logic (**shape-the-data**). With `skills/rust-core/SKILL.md` in play, the shape is Rust types. |
 | A mobile feature or fix touches both apps | iOS first. Build it on iOS and get a device `pass` there. Then port it to Android with `skills/astack-mode/playbooks/cross-platform-parity.md`, using the verified iOS build as the reference. Never run `astack:ios-engineer` and `astack:android-engineer` on the same change at once. An Android-only bug is fixed on Android. |
@@ -36,7 +37,7 @@ Each trigger below is mandatory.
 | PR status, landing, or review-bot comments | `skills/astack-mode/playbooks/land.md`. Triage bot threads per `skills/astack-mode/references/review-triage.md`. |
 | A mistake repeats | `/astack:correct`. |
 | A skill is broken mid-task | Fix it in its own PR. Don't block. Don't silently work around it. |
-| Long, unattended, or step-away work | `/astack:show-me-your-work` keeps the decision trail. |
+| Long, unattended, or step-away work | `/astack:show-me-your-work` keeps the decision trail. `/astack:ketchup` catches the user up and lists the calls waiting on them. |
 
 ## Playbooks
 
@@ -81,7 +82,7 @@ Read `skills/principles/SKILL.md` at task start and follow it.
 | Read-only gathering for how, why, recall, blast radius | `astack:scout` |
 | Comment cleanup before review | `astack:comment-sicko` |
 
-- Every brief follows `skills/astack-mode/references/delegation-brief.md`. Pass file pointers, not pasted code.
+- Every brief follows `skills/astack-mode/references/delegation-brief.md` and opens by pointing at `skills/astack-mode/worker.md`, the rules every worker follows. Pass file pointers, not pasted code.
 - Fresh agent by default. A fix round, retry or next item goes to a new agent with consolidated scope: the original brief, every later directive, the prior report and branch. Resume only when the work needs state that is costly to move, such as a checkout, uncommitted changes, a booted simulator or a running mock.
 - You own every delegate's work. Read the diff and write your own summary. Never pass a report through.
 - The verifier is never the author. Mobile changes go to `astack:device-verifier`.

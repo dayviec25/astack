@@ -15,8 +15,9 @@ Mine this session for durable learnings and route each to a skill edit. Skip whe
    - Divergent lens: judgment role.
 3. **Synthesize.** One judgment-role agent gets `references/synthesizer.md` with all three outputs pasted in. It returns Accepted, Rejected and Backlog.
 4. **Structure check.** Move any Accepted item that a lint rule, script, hook or type could enforce to Backlog, per `skills/principles/principles/build-the-lever.md`.
-5. **Approve.** Show the full Accepted, Rejected and Backlog output and wait. The user picks which rows to apply and may reroute them. Skill edits change every future agent. Never auto-apply.
+5. **Approve.** Show the full Accepted, Rejected and Backlog output, with the file each Accepted row would edit, and wait. The user picks which rows to apply and may reroute them. Skill edits change every future agent. Never auto-apply.
 6. **Apply** each approved row by its routing:
+   - A file under `plugins/cache/`: never edit it there, because the next plugin upgrade replaces it. When `${CLAUDE_PLUGIN_ROOT}` is in that cache, edit the astack checkout the user names. With no checkout, write the proposed edit to `.astack/reflect/<skill>.md` and offer to file it against the astack repository.
    - A one-line fix, a tightened sentence, a stale fact: edit it directly.
    - A substantive edit, a description tune, or a new skill: follow `skills/astack-mode/playbooks/authoring-a-skill.md`.
    - Backlog: offer to file each item where the user tracks work. Do not file without asking.

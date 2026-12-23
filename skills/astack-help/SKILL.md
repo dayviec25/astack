@@ -50,15 +50,15 @@ Close calls:
 
 - `/astack:how` explains what the code does. `/astack:why` explains the reasons. `/astack:teach` runs one or both and explains the result plainly.
 - `/astack:arena` gives every candidate the same brief and grafts the best parts into one. `/astack:swarm` splits work into lanes or a race and returns one verdict.
-- `/astack:interrogate` reviews the diff. `/astack:blast-radius` looks for breakage outside the diff, including FFI, schema, mock contract and deep links.
+- `/astack:interrogate` tries to break the diff and keeps only findings a run proves. `/astack:blast-radius` looks for breakage outside the diff, including FFI, schema, mock contract and deep links.
 - `/astack:architect` settles types and module boundaries, then implements. Say "with checkpoint" to review the sketch first.
 - `/astack:figure-it-out` designs one rigorous run as a Workflow script. The Program playbook drives work that spans many PRs or sessions.
-- `/astack:recall` rebuilds context across recent sessions. Resuming one specific branch is the Handoff playbook.
+- `/astack:recall` rebuilds context across recent sessions. Resuming one specific branch is the Handoff playbook. `/astack:ketchup` covers this chat only, since your last message, and lists the calls waiting on you.
 - Mobile feature vs Cross-platform parity: new behavior starts as Mobile feature, built and verified on iOS. Porting it to Android afterwards, or fixing drift, is Cross-platform parity.
 - Verify on device vs Dogfood: Verify on device proves named features and returns a verdict. Dogfood explores without a feature list and returns findings.
 - `/astack:create-verification-skill` writes the verify skill once. `/astack:maintain-verification-skill` brings it back in line after the app changes.
 - `skills/rust-core/SKILL.md` adds a shared Rust crate across platforms. `skills/rust/SKILL.md` is the code rules for any `.rs` file, including the mock.
-- `/astack:correct` turns a repeated mistake into a lint or type. `/astack:reflect` turns one session's lessons into skill edits.
+- `/astack:correct` turns a repeated mistake into a lint or type. `/astack:reflect` turns one session's lessons into skill edits. `/astack:no-prose` goes the other way and deletes agent instructions that a check can replace or that an ablation shows change nothing.
 
 ## Fix a run that went wrong
 
