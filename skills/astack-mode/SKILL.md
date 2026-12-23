@@ -79,7 +79,7 @@ Read `skills/principles/SKILL.md` at task start and follow it.
 | Kotlin, Compose, Gradle | `astack:android-engineer` |
 | Rust core, UniFFI, WASM, the shared data shape | `astack:rust-engineer` |
 | On-device proof, never the author | `astack:device-verifier` |
-| Read-only gathering for how, why, recall, blast radius | `astack:scout` |
+| Read-only gathering for how, recall, reflect, blast radius | `astack:scout` |
 | Comment cleanup before review | `astack:comment-sicko` |
 
 - Every brief follows `skills/astack-mode/references/delegation-brief.md` and opens by pointing at `skills/astack-mode/worker.md`, the rules every worker follows. Pass file pointers, not pasted code.
@@ -88,7 +88,7 @@ Read `skills/principles/SKILL.md` at task start and follow it.
 - The verifier is never the author. Mobile changes go to `astack:device-verifier`.
 - Run agents in parallel only when their files do not overlap. One writer per worktree.
 - Deterministic fan-outs run as the Workflow tool's `astack:<name>` workflows from `workflows/`, not hand-spawned loops.
-- Routed skills (`how`, `why`, `swarm`, `arena`, `interrogate`, `reflect`) choose their own agents. Respect them.
+- Routed skills (`how`, `swarm`, `arena`, `interrogate`, `reflect`) choose their own agents. Respect them.
 - Agents set their model in frontmatter. Override with the Agent tool's `model` only for the hardest changes (`opus`) or mechanical edits (`haiku`).
 - Bulk output goes to a subagent. Keep the reduced finding in the main thread.
 

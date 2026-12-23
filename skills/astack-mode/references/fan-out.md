@@ -1,6 +1,6 @@
 # Fan-out, then synthesize
 
-The one contract for every skill that gathers in parallel and writes once: how, why, teach, recall, reflect, interrogate, automate-me, blast-radius. Skills name their angles, prompts and output. Everything else lives here.
+The one contract for every skill that gathers in parallel and writes once: teach, recall, reflect, interrogate, automate-me, blast-radius. Skills name their angles, prompts and output. Everything else lives here.
 
 ## Who spawns
 

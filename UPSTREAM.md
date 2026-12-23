@@ -29,10 +29,15 @@ Ported in astack 0.2.0:
 - `skills/benchmark/SKILL.md` asks for the decision and the noise floor before the run (#986).
 - `skills/reflect/SKILL.md` never edits the plugin cache (#800).
 
+Ported in astack 0.2.1, after the same ablation:
+
+- The one-file `why` and `how` (#1236). Over three runs each, the short `why` scored a median 8.4 against 7.0, and the short `how` 7.8 against 8.0 at about a quarter of the cost.
+
 Left out:
 
 - `statechart` and the two formal-verification skills (#741 onward). They need Java with TLC, and Lean 4.
-- The one-file `why`, `how` and `reflect` and the shorter principles (#1236, #1249). astack keeps its versions until an ablation per `skills/no-prose/SKILL.md` says which text earns its place.
+- The one-file `reflect` (#1249). In an ablation on 2026-12-23 astack's three-reviewer version scored a median 7.5 against 5.0 over three runs each, so it stays.
+- The shorter principles (#1249). Not yet ablated.
 - `sharpen` (#615), `reframe` (#1324) and `ketchup-video` (#797).
 - Model routing by reasoning effort and the `setup-pstack` changes. astack agents set their model in frontmatter.
 - The agentic Orchestrate playbook (#1043). astack's Program playbook never had the scripts it deleted.
