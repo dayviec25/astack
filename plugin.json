@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "astack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "pstack's engine plus a mobile team, an end-to-end mock backend and a performance-first stack. Playbooks, principles, iOS and Android engineers, a device verifier that never authors.",
   "author": {
     "name": "David Chung"

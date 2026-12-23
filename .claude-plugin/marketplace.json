@@ -9,7 +9,7 @@
     {
       "name": "astack",
       "source": "./",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "pstack's engine plus a mobile team, an end-to-end mock backend and a performance-first stack.",
       "author": {
         "name": "David Chung"
