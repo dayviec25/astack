@@ -13,6 +13,7 @@ const COLORS = ['#D97757', '#6CB6FF', '#7EE787', '#D2A8FF', '#FFA657', '#56D4DD'
 const EYES = ['o o', '^ ^', '• •', '° °', '◕ ◕', '0 0', '@ @', '¬ ¬', '* *', 'ò ó']
 
 const base = (path: unknown) => String(path ?? '').split('/').pop() ?? ''
+const short = (name: unknown, fallback: string) => String(name ?? fallback).replace(/^astack(-gtm)?:/, '')
 
 const summarize = (tool: string, args: Record<string, unknown>) => {
   switch (tool) {
@@ -30,9 +31,15 @@ const summarize = (tool: string, args: Record<string, unknown>) => {
     case 'Glob':
       return `finding ${String(args.pattern ?? '')}`
     case 'Agent':
-      return `spawning ${String(args.subagent_type ?? 'agent').replace('astack:', '')}`
+      return `spawning ${short(args.subagent_type, 'agent')}`
     case 'Workflow':
-      return 'running a workflow'
+      return `running ${short(args.name, 'a workflow')}`
+    case 'Skill':
+      return `using ${short(args.skill, 'a skill')}`
+    case 'SendMessage':
+      return `messaging ${String(args.to ?? 'an agent')}`
+    case 'AskUserQuestion':
+      return 'asking you'
     case 'WebFetch':
     case 'WebSearch':
       return 'reading the web'
@@ -74,7 +81,7 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({ name: 'crew', description: 'Show the astack crew: the lead and every subagent as Claude crabs' })
     await update($, crew, list => upsert(list, LEAD, { status: 'idle', doing: 'waiting for you' }, 'lead'))
-    void $.ui.open({ id: PANE, title: 'astack crew' })
+    if (e.isInteractive) void $.ui.open({ id: PANE, title: 'astack crew' })
     return next(e)
   })
 
@@ -86,8 +93,8 @@ export const register: Register = on => {
   on('agent.spawn', async ($, e, next) => {
     const ran = await next(e)
     if (ran.agentId) {
-      const name = e.subagentType.replace('astack:', '')
-      await update($, crew, list => upsert(list, ran.agentId!, { status: 'working', doing: e.description || 'starting' }, name))
+      const name = short(e.subagentType, 'agent')
+      await update($, crew, list => upsert(list, ran.agentId!, { name, status: 'working', doing: e.description || 'starting' }, name))
     }
     return ran
   })

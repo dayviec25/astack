@@ -1,6 +1,6 @@
 {
   "name": "astack-crew",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A live pane of Claude crabs: the lead agent and every subagent, each with its own crab and what it is doing now",
   "types": "./types/index.d.ts",
   "author": {
